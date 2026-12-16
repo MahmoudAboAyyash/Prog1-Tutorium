@@ -1,15 +1,56 @@
 package musik;
 
+import java.util.Random;
+
 public class Bibliothek {
-    // TODO A4.1: Plane ein Array mit fünf Plätzen für beide Medienarten.
-    // Wie unterscheidest du die Kapazität von der Anzahl belegter Plätze?
+    private static final int MAX = 5;
+    private final Medium[] eintraege = new Medium[MAX];
+    private int anzahl = 0;
+    private final Random random = new Random();
 
-    // TODO A4.2: Schreibe hinzufuegen() und alleAnzeigen().
-    // Überlege vor dem Einfügen, wie du eine volle Bibliothek erkennst.
+    public boolean hinzufuegen(Medium m) {
+        if (m == null) {
+            return false;
+        }
+        if (anzahl >= MAX) {
+            System.out.println("Bibliothek ist voll! Kein Platz für " + m.getName());
+            return false;
+        }
+        // anzahl ist zugleich der Index des nächsten freien Platzes.
+        eintraege[anzahl] = m;
+        anzahl++;
+        return true;
+    }
 
-    // TODO A4.3: Schreibe suchen() für die Suche nach einem Titel.
-    // Was soll die Methode zurückgeben, wenn es keinen Treffer gibt?
+    public void alleAnzeigen() {
+        if (anzahl == 0) {
+            System.out.println("Die Bibliothek ist leer.");
+            return;
+        }
+        for (int i = 0; i < anzahl; i++) {
+            System.out.print((i + 1) + ". ");
+            eintraege[i].infoAusgeben();
+        }
+    }
 
-    // TODO A5.1: Schreibe shuffle() für mehrere zufällige Wiedergaben.
-    // Beachte die leere Bibliothek und die Grenzen der Zufallszahl.
+    public Medium suchen(String name) {
+        for (int i = 0; i < anzahl; i++) {
+            if (eintraege[i].getName().equalsIgnoreCase(name)) {
+                return eintraege[i];
+            }
+        }
+        return null;
+    }
+
+    public void shuffle(int durchgaenge) {
+        if (anzahl == 0) {
+            System.out.println("Nichts zum Abspielen vorhanden.");
+            return;
+        }
+        for (int i = 0; i < durchgaenge; i++) {
+            // Die obere Grenze ist ausgeschlossen. Wiederholungen sind möglich.
+            int zufall = random.nextInt(anzahl);
+            eintraege[zufall].abspielen();
+        }
+    }
 }

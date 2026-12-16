@@ -1,20 +1,67 @@
 package musik;
 
+import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args) {
-        System.out.println("Willkommen im Prog1-Tutorium!");
-        System.out.println("Blatt 1: Musik-Streaming");
+        Bibliothek bib = new Bibliothek();
+        bib.hinzufuegen(new Lied("Believer", 204, "Imagine Dragons"));
+        bib.hinzufuegen(new Lied("Hello", 295, "Adele"));
+        bib.hinzufuegen(new Lied("Starboy", 230, "The Weeknd"));
+        bib.hinzufuegen(new PodcastFolge("Java", 1200, 1, "Grundlagen"));
+        bib.hinzufuegen(new PodcastFolge("OOP", 1500, 2, "Vererbung"));
 
-        // TODO A2.4: Erzeuge zwei Medien. Spiele nur eines davon zweimal ab.
-        // Gib beide Zähler aus. Erwartet werden 2 und 0.
-
-        // TODO A3.3: Erzeuge ein Lied und eine Podcast-Folge.
-        // Teste die geerbte Wiedergabe und die eigene Funktion des Lieds.
-
-        // TODO A4.4: Teste deine Bibliothek mit leeren und belegten Plätzen.
-        // Was passiert beim sechsten Eintrag und bei einem unbekannten Titel?
-
-        // TODO A5.2: Baue mit Scanner und switch ein wiederholbares Menü.
-        // 1 Anzeigen | 2 Shuffle | 0 Ende. Behandle auch ungültige Eingaben.
+        Scanner scanner = new Scanner(System.in);
+        while (true) {
+            System.out.println("\nMUSIK | 1 Anzeigen | 2 Shuffle | 3 Suchen | 4 Liken | 0 Ende");
+            if (!scanner.hasNextLine()) {
+                return;
+            }
+            String wahl = scanner.nextLine().trim();
+            switch (wahl) {
+                case "1":
+                    bib.alleAnzeigen();
+                    break;
+                case "2":
+                    System.out.print("Wie viele Wiedergaben (1 bis 100)? ");
+                    if (!scanner.hasNextLine()) {
+                        return;
+                    }
+                    try {
+                        int n = Integer.parseInt(scanner.nextLine().trim());
+                        if (n >= 1 && n <= 100) {
+                            bib.shuffle(n);
+                        } else {
+                            System.out.println("Bitte 1 bis 100 wählen.");
+                        }
+                    } catch (NumberFormatException e) {
+                        System.out.println("Bitte eine ganze Zahl eingeben.");
+                    }
+                    break;
+                case "3":
+                case "4":
+                    System.out.print("Titel: ");
+                    if (!scanner.hasNextLine()) {
+                        return;
+                    }
+                    Medium treffer = bib.suchen(scanner.nextLine().trim());
+                    if (treffer == null) {
+                        System.out.println("Titel nicht gefunden.");
+                    } else if (wahl.equals("3")) {
+                        treffer.infoAusgeben();
+                    } else if (treffer instanceof Lied) {
+                        Lied lied = (Lied) treffer;
+                        lied.liken();
+                        lied.infoAusgeben();
+                    } else {
+                        System.out.println("Nur Lieder können geliked werden.");
+                    }
+                    break;
+                case "0":
+                    return;
+                default:
+                    System.out.println("Ungültige Auswahl.");
+            }
+        }
     }
 }

@@ -1,11 +1,34 @@
 package musik;
 
 public class Medium {
-    // TODO A2.1: Deklariere die gemeinsamen Eigenschaften aus A1 als private Attribute.
+    private final String name;
+    private final int laenge;
+    private int abspielAnzahl;
 
-    // TODO A2.2: Schreibe einen Konstruktor und Getter.
-    // Welchen Startwert hat der Zähler eines neuen Mediums?
+    public Medium(String name, int laenge) {
+        this.name = name;
+        this.laenge = laenge;
+        this.abspielAnzahl = 0;
+    }
 
-    // TODO A2.3: Implementiere abspielen() und infoAusgeben().
-    // Welche dieser Methoden darf den Zustand verändern?
+    public String getName() {
+        return name;
+    }
+
+    public int getLaenge() {
+        return laenge;
+    }
+
+    public int getAbspielAnzahl() {
+        return abspielAnzahl;
+    }
+
+    public void abspielen() {
+        abspielAnzahl++;
+        System.out.println(name + " wird abgespielt.");
+    }
+
+    public void infoAusgeben() {
+        System.out.println(name + " | " + laenge + " s | Aufrufe: " + abspielAnzahl);
+    }
 }

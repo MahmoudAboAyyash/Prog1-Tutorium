@@ -1,10 +1,34 @@
 package musik;
 
-// TODO A3.1: Ergänze die Vererbung in der Klassendeklaration.
-public class Lied {
-    // Ergänze die Eigenschaften, die nur ein Lied hat.
+public class Lied extends Medium {
+    private final String interpret;
+    private boolean geliked;
 
-    // Schreibe den Konstruktor. Welche Werte benötigt super(...)?
+    public Lied(String name, int laenge, String interpret) {
+        super(name, laenge);
+        this.interpret = interpret;
+    }
 
-    // Implementiere liken() und prüfe, ob ein Lied bereits geliked ist.
+    public String getInterpret() {
+        return interpret;
+    }
+
+    public boolean isGeliked() {
+        return geliked;
+    }
+
+    public void liken() {
+        geliked = true;
+    }
+
+    @Override
+    public void infoAusgeben() {
+        System.out.print("Lied von " + interpret);
+        if (geliked) {
+            System.out.print(" [Like]");
+        }
+        System.out.print(" | ");
+        // Medium ergänzt den Titel, die Länge und die Anzahl der Aufrufe.
+        super.infoAusgeben();
+    }
 }

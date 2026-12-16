@@ -8,6 +8,22 @@
             "mainClass": "musik.Main",
             "cwd": "${workspaceFolder}",
             "console": "integratedTerminal"
+        },
+        {
+            "type": "java",
+            "name": "Blatt 1 – Zoo-Spiel",
+            "request": "launch",
+            "mainClass": "zoo.ZooSpiel",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal"
+        },
+        {
+            "type": "java",
+            "name": "Blatt 1 – Tests",
+            "request": "launch",
+            "mainClass": "tests.EtappenTest",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal"
         }
     ]
 }
