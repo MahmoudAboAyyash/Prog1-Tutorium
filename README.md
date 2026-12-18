@@ -2,11 +2,13 @@
 
 HTW Berlin · Wirtschaftsinformatik · Wintersemester 2026/27
 
-## Übungsblätter und Musterlösungen
+## 📚 Übungsblätter und Musterlösungen
 
-| Thema | Aufgaben | Starterprojekt | Musterlösung |
-|---|---|---|---|
-| 01 · Musik-Streaming | [PDF öffnen](Aufgaben/Uebungsblatt-1.pdf) | [Eigenen Fork erstellen](https://github.com/MahmoudAboAyyash/Prog1-Tutorium/fork) | [Ansehen](https://github.com/MahmoudAboAyyash/Prog1-Tutorium/tree/loesungen-blatt-1#readme) · [ZIP herunterladen](https://github.com/MahmoudAboAyyash/Prog1-Tutorium/archive/refs/heads/loesungen-blatt-1.zip) |
+| Übungsblatt | Aufgaben | Starterprojekt | Musterlösung |
+|---|:---:|:---:|:---:|
+| **Blatt 1** · Musik-Streaming | [📄 PDF öffnen](Aufgaben/Uebungsblatt-1.pdf) | [Eigenen Fork erstellen](https://github.com/MahmoudAboAyyash/Prog1-Tutorium/fork) | [✅ Ansehen](https://github.com/MahmoudAboAyyash/Prog1-Tutorium/tree/loesungen-blatt-1#readme) · [ZIP herunterladen](https://github.com/MahmoudAboAyyash/Prog1-Tutorium/archive/refs/heads/loesungen-blatt-1.zip) |
+| **Blatt 2** · Demnächst | 🔒 | 🔒 | 🔒 |
+| **Blatt 3** · Demnächst | 🔒 | 🔒 | 🔒 |
 
 **Zum ersten Mal hier?** Öffnet zuerst das PDF und besprecht Seite 1 zu zweit. Haltet eure Ideen in den [Notizen zur Partnerarbeit](Aufgaben/Notizen.md) fest. Versucht anschließend die Aufgaben selbst und nutzt die Musterlösung zum Vergleichen.
 
