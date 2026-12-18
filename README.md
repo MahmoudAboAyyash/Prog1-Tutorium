@@ -2,15 +2,21 @@
 
 HTW Berlin · Wirtschaftsinformatik · Wintersemester 2026/27
 
-**[Übungsblatt 1 öffnen](Aufgaben/Uebungsblatt-1.pdf)** · [Notizen für die Partnerarbeit](Aufgaben/Notizen.md) · [Eigenen Fork erstellen](https://github.com/MahmoudAboAyyash/Prog1-Tutorium/fork)
+## Übungsblätter und Musterlösungen
+
+| Thema | Aufgaben | Starterprojekt | Musterlösung |
+|---|---|---|---|
+| 01 · Musik-Streaming | [PDF öffnen](Aufgaben/Uebungsblatt-1.pdf) | [Eigenen Fork erstellen](https://github.com/MahmoudAboAyyash/Prog1-Tutorium/fork) | [Ansehen](https://github.com/MahmoudAboAyyash/Prog1-Tutorium/tree/loesungen-blatt-1#readme) · [ZIP herunterladen](https://github.com/MahmoudAboAyyash/Prog1-Tutorium/archive/refs/heads/loesungen-blatt-1.zip) |
+
+**Zum ersten Mal hier?** Öffnet zuerst das PDF und besprecht Seite 1 zu zweit. Haltet eure Ideen in den [Notizen zur Partnerarbeit](Aufgaben/Notizen.md) fest. Versucht anschließend die Aufgaben selbst und nutzt die Musterlösung zum Vergleichen.
 
 ## Blatt 1 · Musik-Streaming
 
-Ihr baut eine Musikbibliothek für fünf Lieder und Podcast-Folgen. Am Ende könnt ihr die Einträge anzeigen, zufällig abspielen und die Aufrufe zählen. **Beginnt mit der Situation auf Seite 1 des PDFs.** Vergleicht eure Ideen zu zweit, bevor ihr die vorbereiteten Klassen öffnet.
+Ihr baut eine Musikbibliothek für fünf Lieder und Podcast-Folgen. Am Ende könnt ihr die Einträge anzeigen, zufällig abspielen und die Aufrufe zählen.
 
 ## In fünf Schritten zum ersten Start
 
-1. **Fork erstellen.** Meldet euch bei GitHub an, klickt oben rechts auf **Fork**, wählt euer eigenes Konto und bestätigt mit **Create fork**. Der Fork ist öffentlich. Veröffentlicht darin keine Matrikelnummern, Zugangsdaten oder persönlichen Unterlagen.
+1. **Eigene Kopie erstellen (Fork).** Meldet euch bei GitHub an und klickt auf [Eigenen Fork erstellen](https://github.com/MahmoudAboAyyash/Prog1-Tutorium/fork). Wählt unter **Owner** euer Konto. Setzt das Häkchen bei **Copy the main branch only** und klickt auf **Create fork**. So bekommt ihr nur den Zweig `main` mit dem Aufgabenblatt und den vorbereiteten Klassen. Euer Fork ist öffentlich. Ladet keine Matrikelnummern, Zugangsdaten oder persönlichen Unterlagen hoch.
 2. **Kopie klonen.** Öffnet in eurem Fork **Code → HTTPS** und kopiert die URL. Wählt in VS Code mit `Strg+Umschalt+P` den Befehl **Git: Clone**, fügt die URL ein und öffnet anschließend den geklonten Ordner. Dafür braucht ihr [Git](https://git-scm.com/downloads).
 3. **Java einrichten.** Verwendet ein [JDK ab Version 17](https://adoptium.net/temurin/releases/) und das [Extension Pack for Java](https://marketplace.visualstudio.com/items?itemName=vscjava.vscode-java-pack). Prüft im Terminal mit `javac -version`, ob der Compiler verfügbar ist.
 4. **Projekt starten.** Öffnet den gesamten Ordner mit README und src. Öffnet [Main.java](src/musik/Main.java), wartet auf die Java-Erweiterung und drückt **F5**. Wählt gegebenenfalls **Blatt 1 – Musik starten**.
@@ -96,8 +102,18 @@ Die Reihenfolge ist zufällig. Probiert auch eine ungültige Auswahl und eine le
 
 Für spätere Blätter könnt ihr im eigenen Fork **Sync fork → Update branch** wählen und die Änderungen anschließend in VS Code mit **Git: Pull** holen. Speichert eure eigenen Änderungen vorher in einem Commit.
 
+## Eigene Lösung vergleichen
+
+Speichert zuerst eure Arbeit. Öffnet dann die [Musterlösung mit Erklärungen](https://github.com/MahmoudAboAyyash/Prog1-Tutorium/tree/loesungen-blatt-1#readme) in einem neuen Tab. Sie liegt im Originalprojekt im Zweig `loesungen-blatt-1`. Ihr könnt sie direkt im Browser lesen, auch wenn euer Fork nur `main` enthält.
+
+- **A1 bis A5** · Vergleicht im [Musikprogramm](https://github.com/MahmoudAboAyyash/Prog1-Tutorium/tree/loesungen-blatt-1/src/musik), wo der Wiedergabezähler gespeichert wird und wie Shuffle leere Plätze vermeidet.
+- **A6** · Das [Zoo-Spiel](https://github.com/MahmoudAboAyyash/Prog1-Tutorium/tree/loesungen-blatt-1/src/zoo) zeigt ein mögliches eigenes Szenario. Welche Klassen übernehmen bei euch ähnliche Aufgaben?
+
+Zum Ausprobieren könnt ihr die [Musterlösung als ZIP herunterladen](https://github.com/MahmoudAboAyyash/Prog1-Tutorium/archive/refs/heads/loesungen-blatt-1.zip). Entpackt sie in einen **separaten Ordner** und öffnet ihn in einem neuen VS-Code-Fenster. So bleiben eure eigenen Dateien erhalten.
+
 ## Wenn der Start hakt
 
+- **Häkchen beim Fork vergessen?** Wählt in eurem Fork oben links im Branch-Menü `main`. Dort findet ihr das Starterprojekt. Ihr könnt euren Fork behalten.
 - **cannot find symbol** bei mehreren Klassen oder **java Main** im Ausgabefenster? Code Runner startet möglicherweise nur eine einzelne Datei. Verwendet **F5** im Projektordner oder die Terminalbefehle oben. Lasst `package musik;` stehen.
 - **Keine Eingabe möglich?** In A5 erwartet der Scanner Eingaben im Tab **Terminal**. Das unveränderte Starterprogramm endet sofort nach der Begrüßung.
 - **javac nicht gefunden?** Prüft die JDK-Installation und öffnet VS Code nach der Installation neu.
